@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寿司こまち様 ホームページリニューアルご提案 | Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#12161B;
+    --bg-dark2:#1B2127;
+    --bg-dark3:#20262c;
+    --gold:#B8923A;
+    --gold-light:#D9C08A;
+    --washi:#EEE8DA;
+    --washi2:#E3DCC9;
+    --red:#7A2E2E;
+    --green:#4A5D4E;
+    --ink:#2A2521;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:var(--washi);
+    color:var(--ink);
+    line-height:1.85;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Shippori Mincho',serif;
+    letter-spacing:.04em;
+  }
+  a{text-decoration:none;}
+  .container{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(184,146,58,0.12), transparent 55%),
+      linear-gradient(160deg,#0D1013 0%, #12161B 45%, #1B2127 100%);
+    color:var(--washi);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:80px 24px 60px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"鮨";
+    position:absolute;
+    font-family:'Shippori Mincho',serif;
+    font-size:min(70vw,780px);
+    font-weight:800;
+    color:rgba(184,146,58,0.05);
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    user-select:none;
+    line-height:1;
+  }
+  .hero-tag{
+    position:relative;
+    font-size:.75rem;
+    letter-spacing:.35em;
+    color:var(--gold-light);
+    text-transform:uppercase;
+    margin-bottom:28px;
+    border:1px solid rgba(184,146,58,0.4);
+    padding:8px 22px;
+    border-radius:2px;
+  }
+  .hero h1{
+    position:relative;
+    font-size:clamp(2.1rem,5vw,3.6rem);
+    font-weight:600;
+    line-height:1.55;
+    margin-bottom:28px;
+    color:#F4EFE3;
+  }
+  .hero h1 span{
+    display:block;
+    color:var(--gold-light);
+    font-size:.6em;
+    margin-top:14px;
+    letter-spacing:.2em;
+  }
+  .hero p.lead{
+    position:relative;
+    max-width:560px;
+    font-size:.95rem;
+    font-weight:300;
+    color:#C9C3B4;
+    margin-bottom:46px;
+  }
+  .hero-divider{
+    position:relative;
+    width:1px;
+    height:70px;
+    background:linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin-bottom:28px;
+  }
+  .hero-sub{
+    position:relative;
+    font-size:.8rem;
+    letter-spacing:.15em;
+    color:var(--gold-light);
+  }
+  .scroll-note{
+    position:absolute;
+    bottom:28px;
+    font-size:.68rem;
+    letter-spacing:.3em;
+    color:#67655c;
+  }
+
+  /* ---------- SECTION GENERAL ---------- */
+  section{
+    padding:110px 0;
+    position:relative;
+  }
+  .section-head{
+    text-align:center;
+    margin-bottom:64px;
+  }
+  .section-head .en{
+    display:block;
+    font-size:.7rem;
+    letter-spacing:.4em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    font-family:'Noto Sans JP',sans-serif;
+  }
+  .section-head h2{
+    font-size:clamp(1.6rem,3.5vw,2.3rem);
+    font-weight:600;
+    color:var(--ink);
+  }
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{
+    background:var(--washi);
+  }
+  .understand-wrap{
+    display:grid;
+    grid-template-columns:1fr 1.3fr;
+    gap:56px;
+    align-items:center;
+  }
+  .understand-visual{
+    position:relative;
+    height:380px;
+    border:1px solid rgba(42,37,33,0.15);
+    background:
+      repeating-linear-gradient(135deg, rgba(74,93,78,0.06) 0 2px, transparent 2px 24px),
+      linear-gradient(135deg,#dfd7c0,#e9e2d0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .understand-visual::before{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border:1px solid var(--gold);
+    opacity:.5;
+  }
+  .understand-visual .kanji{
+    font-family:'Shippori Mincho',serif;
+    font-size:5.5rem;
+    color:var(--red);
+    opacity:.85;
+    font-weight:600;
+  }
+  .understand-text h3{
+    font-size:1.3rem;
+    margin-bottom:22px;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .understand-text p{
+    font-size:.92rem;
+    color:#4a443d;
+    margin-bottom:18px;
+  }
+  .understand-points{
+    margin-top:28px;
+    display:grid;
+    gap:14px;
+  }
+  .u-point{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    font-size:.86rem;
+    color:#3a352f;
+  }
+  .u-point .mark{
+    flex:none;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:var(--red);
+    color:#fff;
+    font-size:.68rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Shippori Mincho',serif;
+  }
+
+  /* ---------- VALUE CARDS ---------- */
+  .values{
+    background:linear-gradient(180deg,var(--bg-dark2),var(--bg-dark));
+    color:var(--washi);
+  }
+  .values .section-head h2{color:#F4EFE3;}
+  .values .section-head .en{color:var(--gold-light);}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .value-card{
+    background:rgba(238,232,218,0.03);
+    border:1px solid rgba(184,146,58,0.25);
+    padding:34px 26px;
+    position:relative;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+  }
+  .value-card .num{
+    font-family:'Shippori Mincho',serif;
+    font-size:.75rem;
+    color:var(--gold-light);
+    letter-spacing:.2em;
+    margin-bottom:18px;
+    display:block;
+  }
+  .value-card h3{
+    font-size:1.08rem;
+    margin-bottom:14px;
+    color:#F4EFE3;
+    font-weight:600;
+  }
+  .value-card p{
+    font-size:.84rem;
+    color:#B7B2A4;
+  }
+
+  /* ---------- SCHEDULE ---------- */
+  .schedule{
+    background:var(--washi2);
+  }
+  .timeline{
+    position:relative;
+    max-width:720px;
+    margin:0 auto;
+    padding-left:36px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:7px;
+    top:6px;
+    bottom:6px;
+    width:1px;
+    background:linear-gradient(to bottom, var(--gold), rgba(184,146,58,0.15));
+  }
+  .t-item{
+    position:relative;
+    padding-bottom:48px;
+  }
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";
+    position:absolute;
+    left:-36px;
+    top:4px;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:var(--washi2);
+    border:2px solid var(--gold);
+  }
+  .t-item .t-step{
+    font-size:.68rem;
+    letter-spacing:.25em;
+    color:var(--red);
+    margin-bottom:8px;
+    display:block;
+  }
+  .t-item h3{
+    font-size:1.05rem;
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .t-item p{
+    font-size:.85rem;
+    color:#4a443d;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(184,146,58,0.1), transparent 55%),
+      linear-gradient(160deg,#12161B, #1B2127 60%, #0D1013);
+    color:var(--washi);
+    text-align:center;
+    padding:130px 24px;
+  }
+  .closing h2{
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    color:#F4EFE3;
+    margin-bottom:22px;
+    font-weight:600;
+  }
+  .closing p{
+    max-width:520px;
+    margin:0 auto 42px;
+    color:#C9C3B4;
+    font-size:.92rem;
+  }
+  .cta-btn{
+    display:inline-block;
+    padding:18px 54px;
+    border:1px solid var(--gold);
+    color:#F4EFE3;
+    font-size:.85rem;
+    letter-spacing:.2em;
+    position:relative;
+    transition:background .3s ease, color .3s ease;
+  }
+  .cta-btn:hover{
+    background:var(--gold);
+    color:#12161B;
+  }
+  .closing-foot{
+    margin-top:60px;
+    font-size:.72rem;
+    letter-spacing:.15em;
+    color:#67655c;
+  }
+  .brand{
+    font-family:'Shippori Mincho',serif;
+    color:var(--gold-light);
+    letter-spacing:.3em;
+  }
+
+  @media(max-width:880px){
+    .understand-wrap{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-tag">Kairos Proposal — 提案書</div>
+  <h1>一貫して伝えたいのは、<br>「静けさの中の確かな腕前」。
+    <span>寿司こまち 様 ホームページリニューアルのご提案</span>
+  </h1>
+  <p class="lead">
+    新体制のスタートにふさわしい、派手さではなく品格で魅せる一枚のページを。
+    渋谷の喧騒から一歩退いた、店内のあの静けさをそのままウェブに。
+  </p>
+  <div class="hero-divider"></div>
+  <div class="hero-sub">KAIROS — Web制作・システム開発</div>
+  <div class="scroll-note">S C R O L L</div>
+</section>
+
+<section class="understand">
+  <div class="container">
+    <div class="section-head">
+      <span class="en">Understanding</span>
+      <h2>この募集から、私たちが読み取ったこと</h2>
+    </div>
+    <div class="understand-wrap">
+      <div class="understand-visual"><div class="kanji">静</div></div>
+      <div class="understand-text">
+        <h3>「高級感」と「堅苦しくなさ」の両立は、情報量の引き算で決まる</h3>
+        <p>
+          新体制への切り替えという大切な節目に、既存サイトをただ作り直すのではなく、
+          お店の「今」を正しく伝え直すタイミングだと理解しています。
+          30〜50代のビジネスマン・経営者層という明確なターゲットに対して、
+          必要なのは装飾の多さではなく、余白と間（ま）の設計です。
+        </p>
+        <p>
+          1ページ構成・Wix実装・予算感を踏まえ、限られたリソースの中でも
+          「上質さが伝わる最初の3秒」を作ることに集中してご提案します。
+        </p>
+        <div class="understand-points">
+          <div class="u-point"><span class="mark">壱</span>1ページでも情報の優先順位を設計し、迷わせない構成にする</div>
+          <div class="u-point"><span class="mark">弐</span>Wix標準機能を活かし、運用引き継ぎも負担にならない形で納品</div>
+          <div class="u-point"><span class="mark">参</span>素材が少なくても、世界観で魅せるビジュアル提案を行う</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="container">
+    <div class="section-head">
+      <span class="en">What Kairos Offers</span>
+      <h2>Kairosがご提供できる価値</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="num">01</span>
+        <h3>Wix実装の経験値</h3>
+        <p>Wixでの制作実績を持つメンバーが対応。CMSの癖を理解した上で、更新しやすい土台を組みます。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">02</span>
+        <h3>空間演出としての世界観設計</h3>
+        <p>写真・文章配置・余白・配色まで、高級飲食店の「間」を意識したレイアウトでトーンを統一します。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">03</span>
+        <h3>AIビジュアル生成の提案力</h3>
+        <p>店内写真が不足する箇所には、イメージに沿ったビジュアル案をAIで生成し、複数パターンご提示します。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">04</span>
+        <h3>ヒアリング前提の柔らかい進行</h3>
+        <p>ワイヤーやラフがない状態からでも、対話しながら形にしていく進め方を前提に設計しています。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">05</span>
+        <h3>誠実でこまめなコミュニケーション</h3>
+        <p>進捗・意図・修正理由を言語化してお伝えし、認識のズレが起きない状態で進行します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule">
+  <div class="container">
+    <div class="section-head">
+      <span class="en">Process</span>
+      <h2>進め方とスケジュールイメージ</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <span class="t-step">STEP 01 ／ 1〜3日目</span>
+        <h3>ヒアリング・方向性のすり合わせ</h3>
+        <p>新体制の想いやターゲット像、既存サイトで残したい要素・変えたい要素を伺います。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-step">STEP 02 ／ 4〜7日目</span>
+        <h3>構成案・デザインラフのご提案</h3>
+        <p>1ページ全体の構成とトーン＆マナーを簡易モックでご確認いただきます。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-step">STEP 03 ／ 8〜14日目</span>
+        <h3>Wix上での制作・素材反映</h3>
+        <p>ご提供いただく画像・文章を反映しながら、必要箇所はAI生成ビジュアルで補完します。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-step">STEP 04 ／ 15〜18日目</span>
+        <h3>確認・微調整</h3>
+        <p>表示崩れやスマートフォン表示を含め、細部の調整を行います。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-step">STEP 05 ／ 納品</span>
+        <h3>公開・権利譲渡・引き継ぎ</h3>
+        <p>ご希望納期（2027年1月中旬）に向けて逆算し、余裕を持った進行でお届けします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="container">
+    <h2>まずは、お話しさせてください。</h2>
+    <p>
+      「寿司こまち」様の新しい門出にふさわしい一枚を、一緒に作らせていただけませんか。
+      ポートフォリオと簡単なご提案からでも構いません。お気軽にメッセージください。
+    </p>
+    <a href="#" class="cta-btn">お問い合わせ・ご相談はこちら</a>
+    <div class="closing-foot">
+      <span class="brand">KAIROS</span><br>
+      Web制作・システム開発チーム ｜ 本提案は「寿司こまち」様 ホームページリニューアル案件向けに作成しています
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
